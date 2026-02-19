@@ -1,0 +1,110 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-homepage-that-displays-all-available-sticker-bundles-in-a-grid-layout-showing-bundle-name-preview-images-and-price",
+      "featureTitle": "Create a homepage that displays all available sticker bundles in a grid layout showing bundle name, preview images, and price",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BundleCard.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-detailed-view-for-each-sticker-bundle-that-shows-all-stickers-in-the-bundle-full-description-and-purchase-option",
+      "featureTitle": "Implement a detailed view for each sticker bundle that shows all stickers in the bundle, full description, and purchase option",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/BundleDetailPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-admin-interface-to-add-new-sticker-bundles-upload-sticker-images-and-manage-existing-bundles",
+      "featureTitle": "Create an admin interface to add new sticker bundles, upload sticker images, and manage existing bundles",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BundleForm.tsx",
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-shopping-cart-feature-where-users-can-add-bundles-and-proceed-to-checkout",
+      "featureTitle": "Implement a shopping cart feature where users can add bundles and proceed to checkout",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CartIcon.tsx",
+        "frontend/src/pages/CartPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-creative-and-playful-visual-theme-with-vibrant-colors-rounded-corners-and-fun-typography-that-emphasizes-the-sticker-aesthetic-and-apply-it-consistently-across-all-pages",
+      "featureTitle": "Design a creative and playful visual theme with vibrant colors, rounded corners, and fun typography that emphasizes the sticker aesthetic, and apply it consistently across all pages",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A sticker bundle application",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Colorful sticker shop hero banner with decorative stickers (hero-banner.dim_1200x400.png)\n- Sample cute cat sticker illustration (sample-cat.dim_256x256.png)\n- Sample heart emoji sticker illustration (sample-heart.dim_256x256.png)\n- Sample star sticker illustration (sample-star.dim_256x256.png)\n- Empty cart placeholder icon (empty-cart.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-homepage-that-displays-all-available-sticker-bundles-in-a-grid-layout-showing-bundle-name-preview-images-and-price",
+      "title": "Create a homepage that displays all available sticker bundles in a grid layout showing bundle name, preview images, and price",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-detailed-view-for-each-sticker-bundle-that-shows-all-stickers-in-the-bundle-full-description-and-purchase-option",
+      "title": "Implement a detailed view for each sticker bundle that shows all stickers in the bundle, full description, and purchase option",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-interface-to-add-new-sticker-bundles-upload-sticker-images-and-manage-existing-bundles",
+      "title": "Create an admin interface to add new sticker bundles, upload sticker images, and manage existing bundles",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-shopping-cart-feature-where-users-can-add-bundles-and-proceed-to-checkout",
+      "title": "Implement a shopping cart feature where users can add bundles and proceed to checkout",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-creative-and-playful-visual-theme-with-vibrant-colors-rounded-corners-and-fun-typography-that-emphasizes-the-sticker-aesthetic-and-apply-it-consistently-across-all-pages",
+      "title": "Design a creative and playful visual theme with vibrant colors, rounded corners, and fun typography that emphasizes the sticker aesthetic, and apply it consistently across all pages",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create sticker bundle app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create a backend data model to store sticker bundles with fields for bundle name, description, price, and an array of sticker image filenames",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement backend functions to create, read, update, and delete sticker bundles",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Sticker Bundle",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

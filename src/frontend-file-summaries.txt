@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for home, bundle detail, admin, and cart pages wrapped in a Layout component.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including bundle CRUD operations, cart management, and checkout functionality.",
+  "frontend/src/components/Layout.tsx": "Application layout wrapper with sticky header navigation, cart icon, footer with attribution, and vibrant gradient background.",
+  "frontend/src/components/CartIcon.tsx": "Shopping cart navigation button with badge showing item count, styled with gradient colors.",
+  "frontend/src/pages/HomePage.tsx": "Homepage displaying hero banner and grid of all sticker bundles with loading states.",
+  "frontend/src/components/BundleCard.tsx": "Reusable card component for displaying bundle preview with name, description, price, and sticker thumbnails using the local blob storage wrapper.",
+  "frontend/src/pages/BundleDetailPage.tsx": "Detailed bundle view showing all stickers at full size with add-to-cart functionality and back navigation using the local blob storage wrapper.",
+  "frontend/src/pages/CartPage.tsx": "Shopping cart page displaying cart items with bundle details, total price calculation, and checkout button with empty state using the local blob storage wrapper.",
+  "frontend/src/pages/AdminPage.tsx": "Admin interface with table of all bundles and dialogs for creating/editing bundles with delete functionality.",
+  "frontend/src/components/BundleForm.tsx": "Reusable form component for creating and editing bundles with file upload, progress tracking, and validation using the local blob storage wrapper.",
+  "frontend/src/index.css": "Global styles with vibrant OKLCH color system (pink, purple, orange), Fredoka font, and custom design tokens for playful sticker aesthetic.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom fun colors, increased border radius values, custom shadows, and Fredoka font family.",
+  "frontend/src/main.tsx": "Application entry point with QueryClient, InternetIdentityProvider, and Sonner toast notifications setup.",
+  "frontend/src/lib/blobStorage.ts": "Blob storage wrapper class providing ExternalBlob functionality for handling image URLs and byte arrays with upload progress tracking, creating a new Uint8Array to ensure proper ArrayBuffer type compatibility."
+}

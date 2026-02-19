@@ -1,0 +1,147 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Sticker Bundle Marketplace Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Create homepage displaying all sticker bundles in a grid layout",
+      "acceptanceCriteria": [
+        "All bundles are displayed in a responsive grid",
+        "Each bundle card shows the bundle name and price",
+        "Bundle cards show preview thumbnails of stickers in the bundle",
+        "Grid adapts to different screen sizes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the main homepage component that fetches all sticker bundles using backend.getAllBundles() and displays them in a responsive grid layout. Each bundle card shows the bundle name, price, and preview thumbnails. The hero banner image at frontend/public/assets/generated/hero-banner.dim_1200x400.png should be displayed at the top of the page. Use shadcn/ui Card components for bundle display."
+        },
+        {
+          "path": "frontend/src/components/BundleCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable bundle card component that displays a single sticker bundle with name, price, and preview thumbnails. The card should be clickable and navigate to the bundle detail view. Use shadcn/ui Card, CardHeader, CardTitle, CardDescription, and CardContent components. Apply playful styling with rounded corners consistent with the sticker aesthetic."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the HomePage component into the application routing. Add a route for '/' that renders the HomePage component. Ensure the navigation structure supports additional routes for bundle details, admin, and cart pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement detailed view for each sticker bundle",
+      "acceptanceCriteria": [
+        "Clicking a bundle card navigates to a detailed view",
+        "Detail view displays all stickers in the bundle at full size",
+        "Description and price are clearly visible",
+        "A purchase button is available"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BundleDetailPage.tsx",
+          "operation": "create",
+          "description": "Create a bundle detail page that fetches a specific bundle using backend.getBundle(id) based on the route parameter. Display all stickers in the bundle at full size using the blob-storage component's ExternalBlob.getDirectURL() method for each sticker. Show the full description, price, and an 'Add to Cart' button that calls backend.addToCart(bundleId, 1). Use shadcn/ui components for layout. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for '/bundle/:id' that renders the BundleDetailPage component with the bundle ID as a parameter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create admin interface to manage sticker bundles",
+      "acceptanceCriteria": [
+        "Admin page allows creating new bundles with form inputs",
+        "Admin can upload multiple sticker images for a bundle",
+        "Admin can edit existing bundle details",
+        "Admin can delete bundles"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "create",
+          "description": "Create an admin page that displays all bundles in a table with edit and delete actions. Include a form to create new bundles with inputs for name, description, price, and multiple sticker uploads. Use the blob-storage component's ExternalBlob.fromBytes() to handle sticker image uploads with upload progress tracking via withUploadProgress(). Call backend.createBundle(), backend.updateBundle(), and backend.deleteBundle() as needed. Use shadcn/ui Form, Input, Button, and Table components. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/BundleForm.tsx",
+          "operation": "create",
+          "description": "Create a reusable form component for creating and editing sticker bundles. Include inputs for bundle name, description, price, and a multi-file upload field for stickers. Use the blob-storage component's ExternalBlob.fromBytes() for handling file uploads. Display upload progress for each file. Use shadcn/ui Form, Input, Label, and Button components with validation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for '/admin' that renders the AdminPage component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement shopping cart feature with checkout",
+      "acceptanceCriteria": [
+        "Users can add bundles to a cart",
+        "Cart displays selected bundles with total price",
+        "Users can remove items from cart",
+        "Cart persists during the session"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create a shopping cart page that fetches the current cart using backend.viewCart() and displays all cart items with bundle details and quantities. Calculate and display the total price. Include a 'Checkout' button that calls backend.checkout() and shows the empty cart placeholder image at frontend/public/assets/generated/empty-cart.dim_128x128.png when the cart is empty. Use shadcn/ui Card and Button components."
+        },
+        {
+          "path": "frontend/src/components/CartIcon.tsx",
+          "operation": "create",
+          "description": "Create a cart icon component that displays the number of items in the cart and links to the cart page. This component should be placed in the app navigation/header. Use shadcn/ui Badge component for the item count indicator."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create a custom React hook that manages cart state, provides methods to fetch the cart using backend.viewCart(), and tracks the cart item count for display in the CartIcon component."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for '/cart' that renders the CartPage component. Wire the CartIcon component into the application header or navigation bar so it's visible on all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Design creative and playful visual theme with vibrant colors and fun typography",
+      "acceptanceCriteria": [
+        "Color palette reflects a fun, creative sticker shop vibe",
+        "Typography choices are playful and readable",
+        "UI components use consistent styling that matches the theme",
+        "Layout patterns are cohesive across all views"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update the global CSS file to define a vibrant, playful color palette with primary colors (bright pinks, purples, yellows, oranges), secondary colors, and background colors that evoke a sticker shop aesthetic. Add custom CSS classes for rounded corners, shadows, and transitions. Import a playful, readable font family (e.g., from Google Fonts) and apply it as the default font."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind configuration to include custom theme colors matching the sticker shop aesthetic (vibrant primary colors, playful accents). Add custom font family configuration for playful typography. Configure extended border radius values for extra-rounded corners. Add custom spacing and animation utilities to support the creative theme."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that wraps all pages with a consistent header, navigation, and footer. Apply the playful theme styling consistently. Include navigation links to homepage, cart, and admin pages. Use the CartIcon component in the header. Apply vibrant background colors and rounded styling to the header and footer areas."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routed pages with the Layout component to ensure consistent theme application across all views."
+        }
+      ]
+    }
+  ]
+}

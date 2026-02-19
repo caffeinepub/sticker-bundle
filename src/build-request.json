@@ -1,0 +1,137 @@
+{
+  "kind": "build_request",
+  "title": "Create sticker bundle marketplace application",
+  "projectName": "Sticker Bundle",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model to store sticker bundles with fields for bundle name, description, price, and an array of sticker image filenames",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend supports creating new sticker bundles",
+        "Each bundle can contain multiple sticker references",
+        "Bundle data persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend functions to create, read, update, and delete sticker bundles",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add new bundles with name, description, and price",
+        "Users can retrieve all bundles or a specific bundle by ID",
+        "Users can update bundle details",
+        "Users can delete bundles"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a homepage that displays all available sticker bundles in a grid layout showing bundle name, preview images, and price",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All bundles are displayed in a responsive grid",
+        "Each bundle card shows the bundle name and price",
+        "Bundle cards show preview thumbnails of stickers in the bundle",
+        "Grid adapts to different screen sizes"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a detailed view for each sticker bundle that shows all stickers in the bundle, full description, and purchase option",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a bundle card navigates to a detailed view",
+        "Detail view displays all stickers in the bundle at full size",
+        "Description and price are clearly visible",
+        "A purchase button is available"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create an admin interface to add new sticker bundles, upload sticker images, and manage existing bundles",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin page allows creating new bundles with form inputs",
+        "Admin can upload multiple sticker images for a bundle",
+        "Admin can edit existing bundle details",
+        "Admin can delete bundles"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a shopping cart feature where users can add bundles and proceed to checkout",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add bundles to a cart",
+        "Cart displays selected bundles with total price",
+        "Users can remove items from cart",
+        "Cart persists during the session"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Design a creative and playful visual theme with vibrant colors, rounded corners, and fun typography that emphasizes the sticker aesthetic, and apply it consistently across all pages",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette reflects a fun, creative sticker shop vibe",
+        "Typography choices are playful and readable",
+        "UI components use consistent styling that matches the theme",
+        "Layout patterns are cohesive across all views"
+      ]
+    }
+  ],
+  "constraints": [],
+  "nonGoals": [
+    "Payment processing integration",
+    "User authentication beyond Internet Identity",
+    "Physical shipping or fulfillment",
+    "Real-time inventory management",
+    "Social sharing features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Colorful sticker shop hero banner with decorative stickers (hero-banner.dim_1200x400.png)",
+      "Sample cute cat sticker illustration (sample-cat.dim_256x256.png)",
+      "Sample heart emoji sticker illustration (sample-heart.dim_256x256.png)",
+      "Sample star sticker illustration (sample-star.dim_256x256.png)",
+      "Empty cart placeholder icon (empty-cart.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}
